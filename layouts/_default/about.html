@@ -1,0 +1,23 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<div class="prose">{{ site.Params.about | markdownify }}</div>
+
+<section>
+  <h2>Experience</h2>
+  {{ range site.Data.experience }}
+  <details>
+    <summary><span>{{ .role }}</span><small>{{ .context }}</small></summary>
+    <ul>{{ range .points }}<li>{{ . }}</li>{{ end }}</ul>
+  </details>
+  {{ end }}
+  <p class="edu">BSc Computer Science</p>
+</section>
+
+<section>
+  <h2>Toolkit</h2>
+  <dl>
+    {{ range site.Params.skills }}<div><dt>{{ .group }}</dt><dd>{{ delimit .items ", " }}</dd></div>
+    {{ end }}
+  </dl>
+</section>
+{{ end }}

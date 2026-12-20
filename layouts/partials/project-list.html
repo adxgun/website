@@ -1,0 +1,8 @@
+<ul class="rows">
+  {{ range . }}
+  <li>
+    <a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+    <p>{{ .summary }}</p>
+  </li>
+  {{ end }}
+</ul>
